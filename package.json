@@ -3,5 +3,5 @@
   "private": true,
   "description": "Build für www.pflegepedia.ch",
   "scripts": { "build": "node tools/build-pages.js" },
-  "devDependencies": { "jsdom": "^26.1.0" }
+  "devDependencies": { "jsdom": "^31.3.0" }
 }
