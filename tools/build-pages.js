@@ -93,7 +93,9 @@ function page(p, extraHead, app) {
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${t}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${d}">`)
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
-    .replace(/<script>\n[\s\S]*?<\/script>/, () => `<script src="/${appFile}"></script>`);
+    .replace(/<script>\n[\s\S]*?<\/script>/, () => `<script src="/${appFile}"></script>`)
+    // Erzeugte Seiten haben kein Inline-Script mehr: Content-Security-Policy hier ohne 'unsafe-inline' für Scripts
+    .replace(/(<meta http-equiv="Content-Security-Policy" content="[^"]*script-src 'self') 'unsafe-inline'/, "$1");
   if (app !== undefined) h = putApp(h, app);
   return h;
 }

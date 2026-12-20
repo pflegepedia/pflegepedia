@@ -1,3 +1,10 @@
 /*.png
 node_modules/
 tools/tts/
+# Nie committen: Schlüssel, Zugangsdaten, lokale Konfiguration
+.env
+.env.*
+*.pem
+*.key
+.dev.vars
+.DS_Store

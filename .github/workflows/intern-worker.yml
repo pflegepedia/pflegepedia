@@ -1,7 +1,7 @@
 name: Interne Lernnuggets (Worker) testen und veröffentlichen
 on:
   push:
-    branches: [main, claude/project-thread-z0ycza]
+    branches: [main]
     paths: [intern-worker/**, .github/workflows/intern-worker.yml]
   workflow_dispatch:
 permissions:
@@ -34,7 +34,7 @@ jobs:
       - name: KV-Namespace anlegen oder finden
         if: steps.check.outputs.ok == 'true'
         run: |
-          W="npx --yes wrangler@4"
+          W="npx --yes wrangler@4.176.0"
           id=$($W kv namespace list | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const l=JSON.parse(s.slice(s.indexOf("[")));const n=l.find(x=>x.title.endsWith("pflegepedia-intern-content"));process.stdout.write(n?n.id:"")})')
           if [ -z "$id" ]; then
             $W kv namespace create pflegepedia-intern-content
@@ -44,11 +44,11 @@ jobs:
           echo "KV_ID=$id" >> "$GITHUB_ENV"
       - name: Veröffentlichen
         if: steps.check.outputs.ok == 'true'
-        run: npx --yes wrangler@4 deploy
+        run: npx --yes wrangler@4.176.0 deploy
       - name: Sitzungsschlüssel setzen (nur beim ersten Mal)
         if: steps.check.outputs.ok == 'true'
         run: |
-          W="npx --yes wrangler@4"
+          W="npx --yes wrangler@4.176.0"
           if ! $W secret list | grep -q SESSION_KEY; then
             node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("hex"))' | $W secret put SESSION_KEY
           fi
@@ -57,5 +57,5 @@ jobs:
         run: |
           echo '{"klinik-beispiel":"DEMO-PFLE-GE26","spital-beispiel":"DEMO-SPIT-AL26"}' > /tmp/codes.json
           node kv-export.mjs beispiel /tmp/codes.json > /tmp/kv.json
-          npx --yes wrangler@4 kv bulk put /tmp/kv.json --namespace-id "$KV_ID" --remote
+          npx --yes wrangler@4.176.0 kv bulk put /tmp/kv.json --namespace-id "$KV_ID" --remote
           rm /tmp/kv.json /tmp/codes.json
