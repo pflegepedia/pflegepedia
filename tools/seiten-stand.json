@@ -1,15 +1,15 @@
 {
  "": {
-  "hash": "80b48f6f71",
-  "lastmod": "2026-12-15"
+  "hash": "93af855039",
+  "lastmod": "2026-12-23"
  },
  "haendehygiene": {
   "hash": "b56bfee740",
   "lastmod": "2026-12-15"
  },
  "vitalzeichen": {
-  "hash": "221c0a69e1",
-  "lastmod": "2026-12-14"
+  "hash": "765f285a43",
+  "lastmod": "2026-12-23"
  },
  "dekubitus": {
   "hash": "7ea91604cf",
@@ -20,8 +20,16 @@
   "lastmod": "2026-12-15"
  },
  "pflegeprozess": {
-  "hash": "6622d81f8b",
-  "lastmod": "2026-12-14"
+  "hash": "d14c2b943f",
+  "lastmod": "2026-12-23"
+ },
+ "clinical-assessment": {
+  "hash": "7ab69eec44",
+  "lastmod": "2026-12-23"
+ },
+ "clinical-reasoning": {
+  "hash": "ddec866f85",
+  "lastmod": "2026-12-23"
  },
  "lernbegleitung": {
   "hash": "dd5b98d279",
@@ -104,12 +112,12 @@
   "lastmod": "2026-12-14"
  },
  "schmerz": {
-  "hash": "d7650dba97",
-  "lastmod": "2026-12-14"
+  "hash": "bef1e0b2a9",
+  "lastmod": "2026-12-23"
  },
  "ausscheidung": {
-  "hash": "6f14b940cd",
-  "lastmod": "2026-12-14"
+  "hash": "c3ef9b522c",
+  "lastmod": "2026-12-23"
  },
  "mobilisation": {
   "hash": "0155ee4849",
@@ -184,32 +192,32 @@
   "lastmod": "2026-12-14"
  },
  "lernen": {
-  "hash": "bfec87a8e7",
-  "lastmod": "2026-12-14"
+  "hash": "deed21c6e4",
+  "lastmod": "2026-12-23"
  },
  "dokumentation": {
-  "hash": "1efa644b25",
-  "lastmod": "2026-12-14"
+  "hash": "fd640050f3",
+  "lastmod": "2026-12-23"
  },
  "datenschutz": {
-  "hash": "57f4f52e14",
-  "lastmod": "2026-12-14"
+  "hash": "ab19646e55",
+  "lastmod": "2026-12-23"
  },
  "resilienz": {
-  "hash": "8f1221a1e0",
-  "lastmod": "2026-12-14"
+  "hash": "9a33519ce0",
+  "lastmod": "2026-12-23"
  },
  "ipa": {
-  "hash": "d3242aa109",
-  "lastmod": "2026-12-14"
+  "hash": "e738aaff74",
+  "lastmod": "2026-12-23"
  },
  "koerperpflege": {
   "hash": "833b2a4d51",
   "lastmod": "2026-12-14"
  },
  "ernaehrung": {
-  "hash": "38e37b5bcd",
-  "lastmod": "2026-12-14"
+  "hash": "152aa99815",
+  "lastmod": "2026-12-23"
  },
  "positionierung": {
   "hash": "dcebf5a531",
@@ -228,20 +236,20 @@
   "lastmod": "2026-11-24"
  },
  "lernpfade": {
-  "hash": "710b134377",
-  "lastmod": "2026-12-14"
+  "hash": "84612d62ed",
+  "lastmod": "2026-12-23"
  },
  "berufsbildner": {
-  "hash": "8a7a319fd3",
-  "lastmod": "2026-12-15"
+  "hash": "b958392256",
+  "lastmod": "2026-12-23"
  },
  "ueber": {
-  "hash": "88d06780f3",
-  "lastmod": "2026-12-15"
+  "hash": "7b4a4926e3",
+  "lastmod": "2026-12-23"
  },
  "quellen": {
-  "hash": "15675ee1ed",
-  "lastmod": "2026-12-04"
+  "hash": "9477ec65a8",
+  "lastmod": "2026-12-23"
  },
  "impressum": {
   "hash": "cb18649745",

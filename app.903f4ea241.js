@@ -315,6 +315,89 @@ const NUGGETS = [
     src: "Fiechter V., Meier M.: Pflegeplanung; NANDA International: Pflegediagnosen"
   },
   {
+    id: "clinical-assessment", topic: "Beobachten", levels: ["HF"], min: 10,
+    title: "Clinical Assessment: Personen systematisch einschätzen",
+    teaser: "Anamnese und körperliche Untersuchung in fester Reihenfolge: so erfasst du Veränderungen früh und belegbar.",
+    lead: "Clinical Assessment heisst, den Zustand einer Person gezielt zu erfassen: durch Gespräch, Beobachtung und körperliche Untersuchung. Es ist die Datenbasis für jede pflegerische Entscheidung. Je systematischer du vorgehst, desto weniger übersiehst du.",
+    theory: [
+      { h: "Zwei Arten von Daten", fig: "assessmentfig", figcap: "Subjektive und objektive Daten ergeben zusammen ein Bild. Wird die Person instabil, gilt zuerst ABCDE.",
+        p: ["Subjektive Daten stammen von der Person selbst: Beschwerden, Schmerzen, Ängste, Gewohnheiten. Objektive Daten misst oder beobachtest du: Vitalzeichen, Hautfarbe, Atemgeräusche, Beweglichkeit.",
+            "Beides gehört zusammen. Eine Person kann sagen «es geht mir gut» und trotzdem eine SpO2 von 89 % haben. Umgekehrt ist ein «ungutes Gefühl» der Person ein ernst zu nehmendes Signal, auch wenn die Werte noch normal sind."] },
+      { h: "Die Anamnese",
+        p: ["Die Anamnese ist ein gezieltes Gespräch. Du fragst offen, hörst zu und fragst dann nach. Bei einem neuen Symptom hilft dir diese Struktur:"],
+        list: ["Beginn: Wann hat es angefangen, plötzlich oder schleichend?", "Ort und Ausstrahlung: Wo genau, strahlt es aus?", "Qualität: Wie fühlt es sich an (drückend, stechend, brennend)?", "Intensität: Wie stark auf einer Skala von 0 bis 10?", "Verlauf: Besser oder schlechter, was lindert, was verstärkt?", "Begleitsymptome: Übelkeit, Schwitzen, Atemnot, Schwindel?"],
+        after: "Dazu gehören immer die Vorerkrankungen, die aktuellen Medikamente und Allergien." },
+      { h: "Die körperliche Untersuchung",
+        p: ["Du untersuchst in der Reihenfolge Inspektion (ansehen), Palpation (tasten), Perkussion (klopfen) und Auskultation (hören). Eine Ausnahme ist der Bauch: Dort hörst du vor dem Tasten, weil Druck die Darmgeräusche verändern kann.",
+            "Ein Assessment von Kopf bis Fuss (Head-to-toe) deckt alle Körperregionen ab. Bei einem konkreten Anlass machst du ein fokussiertes Assessment: Bei Atemnot untersuchst du zuerst Atmung, Herz-Kreislauf und Haut, nicht den ganzen Körper."] },
+      { h: "Instrumente nutzen",
+        table: { head: ["Instrument", "Wofür"], rows: [
+          ["Vitalzeichen und Frühwarnscore (z. B. NEWS2)", "Verschlechterung früh erkennen und die Dringlichkeit einordnen"],
+          ["Schmerzskala (NRS, bei Demenz BESD)", "Schmerz vergleichbar erfassen"],
+          ["Braden-Skala", "Dekubitusrisiko einschätzen"],
+          ["Sturzrisiko-Assessment", "Risiko für Stürze erkennen"],
+          ["Barthel-Index", "Selbständigkeit im Alltag erfassen"] ] } },
+      { h: "Dein Handlungsrahmen",
+        p: ["Als Studierende HF führst du Assessments unter Anleitung durch und besprichst auffällige Befunde mit der Berufsbildnerin oder dem Berufsbildner. Was du siehst, hörst und misst, dokumentierst du sachlich: konkrete Werte und Beobachtungen, keine Wertungen wie «wirkt schlecht»."] }
+    ],
+    points: [
+      "Subjektive Daten (Person) und objektive Daten (Messung, Beobachtung) verbinden",
+      "Beschwerden gezielt erfragen: Beginn, Ort, Qualität, Intensität, Verlauf, Begleitsymptome",
+      "Reihenfolge: Inspektion, Palpation, Perkussion, Auskultation (Bauch: hören vor tasten)",
+      "Fokussiert bei einem Anlass, von Kopf bis Fuss beim Eintritt",
+      "Bei Instabilität zuerst ABCDE"
+    ],
+    merke: "Ein einzelner Wert sagt wenig. Erst der Verlauf und die Kombination mit dem, was die Person sagt und was du siehst, macht ein Assessment aussagekräftig.",
+    facts: [
+      "Bei vielen Herz-Kreislauf-Stillständen im Spital zeigten sich Stunden vorher Veränderungen der Atmung, des Pulses oder der Wachheit.",
+      "Die Atemfrequenz ist eines der aussagekräftigsten Vitalzeichen und wird im Alltag am häufigsten geschätzt statt gezählt.",
+      "Offene Fragen liefern meist mehr Information als geschlossene: «Was beschäftigt Sie am meisten?» statt «Haben Sie Schmerzen?»."
+    ],
+    levelNotes: { HF: "Du planst und führst Assessments gezielt durch, ordnest Befunde ein und machst Veränderungen für das Team nachvollziehbar." },
+    transfer: "Mach bei einer Person, die du betreust, ein Head-to-toe-Assessment unter Anleitung. Schreibe danach auf, welche Befunde auffällig waren und was du mit der Berufsbildnerin oder dem Berufsbildner besprichst.",
+    src: "Jarvis C.: Pflegerische Gesundheitsuntersuchung (Physical Examination and Health Assessment); Royal College of Physicians: National Early Warning Score (NEWS2), 2017"
+  },
+  {
+    id: "clinical-reasoning", topic: "Berufsrolle", levels: ["HF"], min: 10,
+    title: "Clinical Reasoning: Situationen klar beurteilen",
+    teaser: "Vom Wahrnehmen zum Handeln: wie du Informationen deutest, priorisierst und Denkfehler vermeidest.",
+    lead: "Clinical Reasoning ist das Denken hinter pflegerischen Entscheidungen. Du nimmst Hinweise wahr, deutest sie, handelst und überprüfst die Wirkung. Dieses Denken lässt sich lernen und üben, indem du es sichtbar machst.",
+    theory: [
+      { h: "Vier Phasen im Kreis", fig: "reasoningfig", figcap: "Nach dem Reflektieren beginnt das Wahrnehmen mit neuem Wissen von vorn (nach Tanner).",
+        p: ["Das Modell von Christine Tanner beschreibt klinisches Urteilen in vier Phasen. Beim Wahrnehmen (Noticing) erfasst du Hinweise. Beim Interpretieren deutest du sie und wägst Erklärungen ab. Beim Handeln entscheidest du dich für Massnahmen. Beim Reflektieren überprüfst du die Wirkung und lernst daraus.",
+            "Erfahrene Pflegende durchlaufen diese Phasen oft blitzschnell. Als Lernende denkst du sie bewusst mit, am besten laut mit deiner Berufsbildnerin oder deinem Berufsbildner."] },
+      { h: "Ein Beispiel aus dem Alltag",
+        table: { head: ["Phase", "Beispiel: Herr K., Tag 3 nach Hüft-TP"], rows: [
+          ["Wahrnehmen", "Atemfrequenz 24 statt 16, SpO2 91 %, wirkt unruhig, klagt über Druck in der Brust"],
+          ["Interpretieren", "Mögliche Erklärungen: Lungenembolie, Pneumonie, Schmerz, Angst. Bedrohlich ist die Lungenembolie, also zuerst ausschliessen"],
+          ["Handeln", "Aufrecht lagern, Ärztin oder Arzt per SBAR informieren, Vitalzeichen engmaschig kontrollieren"],
+          ["Reflektieren", "Hat sich die Situation verändert? Was war der Auslöser, was würdest du das nächste Mal früher tun?"] ] } },
+      { h: "Hypothesen bilden und priorisieren",
+        p: ["Du sammelst nicht endlos Daten, sondern bildest früh mehrere Hypothesen und prüfst sie gezielt. Dabei gilt: Zuerst schliesst du ab, was gefährlich ist (Worst first), dann das, was wahrscheinlich ist. Die Dringlichkeit bestimmt, ob du sofort handelst oder weiter abklärst."] },
+      { h: "Typische Denkfehler",
+        list: ["Anchoring: Du bleibst bei der ersten Erklärung hängen, obwohl neue Hinweise nicht passen", "Bestätigungsfehler: Du suchst nur Informationen, die deine Annahme stützen", "Voreiliger Abschluss: Du hörst auf zu suchen, sobald eine Erklärung plausibel scheint", "Autoritätsgläubigkeit: Du zweifelst nicht, weil jemand Erfahrenes etwas anderes sagt", "Müdigkeit und Zeitdruck: Sie erhöhen alle diese Fehler"],
+        after: "Gegenmittel sind das laute Denken, die Frage «Was könnte es sonst noch sein?» und das Einholen einer zweiten Meinung." },
+      { h: "Schnelles und langsames Denken",
+        p: ["Im Alltag arbeitest du viel mit Mustererkennung: «Das sieht nicht gut aus.» Dieses Bauchgefühl ist wertvoll, aber kein Beweis. Es ist ein Signal, genauer hinzuschauen, Werte zu messen und die Situation bewusst durchzudenken."] }
+    ],
+    points: [
+      "Wahrnehmen, Interpretieren, Handeln, Reflektieren: ein Kreis, kein Einmalschritt",
+      "Mehrere Hypothesen bilden, Gefährliches zuerst ausschliessen",
+      "Denkfehler kennen: Anchoring, Bestätigungsfehler, voreiliger Abschluss",
+      "Bauchgefühl ernst nehmen und mit Daten überprüfen",
+      "Laut denken und zweite Meinung einholen"
+    ],
+    merke: "Frag dich bei jeder Einschätzung: Was spricht dafür, was dagegen, und was könnte es sonst noch sein?",
+    facts: [
+      "Studien zeigen, dass ein grosser Teil diagnostischer Fehler auf Denkfehler zurückgeht und nicht auf fehlendes Wissen.",
+      "Reflexion nach einer Situation ist die Phase, die im Alltag am häufigsten ausfällt, aber am meisten Lernen bringt.",
+      "Klinisches Urteilen wächst mit Erfahrung, aber nur, wenn du Fälle bewusst nachbesprichst."
+    ],
+    levelNotes: { HF: "Du begründest deine Einschätzungen, nennst Alternativen und machst dein Denken für das Team nachvollziehbar." },
+    transfer: "Wähle eine Situation aus deinem Alltag, die dich beschäftigt hat. Schreibe die vier Phasen auf und nenne mindestens eine alternative Erklärung, die du nicht geprüft hast. Besprich sie mit deiner Berufsbildnerin oder deinem Berufsbildner.",
+    src: "Tanner C.: Thinking Like a Nurse, A Research-Based Model of Clinical Judgment in Nursing (J Nurs Educ 2006); Croskerry P.: Cognitive Errors in Diagnosis"
+  },
+  {
     id: "lernbegleitung", topic: "Teamarbeit", levels: ["AGS","FaGe","HF"], min: 8,
     title: "Lernbegleitung und Tagesbezugsperson",
     teaser: "Wer begleitet dich in der Praxis, und wie nutzt du den Tag mit deiner Tagesbezugsperson zum Lernen?",
@@ -3302,6 +3385,30 @@ const OVERLAY = {
         ["Eine verwirrte Person mit Diabetes: Was zuerst?", ["Abwarten und in einer Stunde nochmals schauen", "Blutzucker messen", "Ärztlich ein Beruhigungsmittel verlangen"], 1, "Im Zweifel ist es eine Unterzuckerung."]
       ]
     }
+  },
+  "clinical-assessment": {
+    comp: { HF: { do: ["Anamnese und körperliche Untersuchung gezielt durchführen und systematisch dokumentieren", "Vitalzeichen und Scores (z. B. NEWS2) einordnen und Veränderungen im Verlauf erkennen", "Auffällige Befunde mit SBAR an die zuständige Person melden"], no: ["Medizinische Diagnosen stellen: Das ist Aufgabe der Ärztin oder des Arztes", "Untersuchungen durchführen, die du nicht gelernt oder nicht geübt hast, ohne Anleitung", "Auffällige Befunde nur für dich behalten"] } },
+    quiz: {
+      HF: [
+        ["Welche Angabe ist ein objektives Datum?", ["«Mir ist schwindlig.»", "Blutdruck 92/58 mmHg", "«Ich habe Angst.»"], 1, "Objektive Daten werden gemessen oder beobachtet, subjektive berichtet die Person selbst."],
+        ["In welcher Reihenfolge untersuchst du den Bauch?", ["Palpation, Auskultation, Inspektion", "Inspektion, Auskultation, Palpation", "Perkussion, Inspektion, Auskultation"], 1, "Zuerst ansehen und hören, dann tasten, damit die Darmgeräusche nicht verändert werden."],
+        ["Eine Person klagt über Brustschmerzen. Welche Frage gehört zur Schmerzanamnese?", ["Seit wann bestehen die Schmerzen und strahlen sie aus?", "Haben Sie heute schon gegessen?", "Wann haben Sie zuletzt Besuch gehabt?"], 0, "Beginn und Ausstrahlung sind zentrale Angaben, um die Dringlichkeit einzuordnen."],
+        ["Wann machst du ein fokussiertes statt eines Head-to-toe-Assessments?", ["Beim Eintritt jeder Person", "Bei einem konkreten Anlass, z. B. Atemnot", "Nie, es muss immer der ganze Körper sein"], 1, "Ein fokussiertes Assessment konzentriert sich auf die Systeme, die zum Anlass passen."],
+        ["Welche Dokumentation ist korrekt?", ["«Patient wirkt schlecht.»", "«AF 26/min, SpO2 90 % unter Raumluft, spricht nur Halbsätze.»", "«Alles unauffällig.» ohne Werte"], 1, "Konkrete Werte und Beobachtungen sind nachvollziehbar, Wertungen nicht."]
+      ]
+    }
+  },
+  "clinical-reasoning": {
+    comp: { HF: { do: ["Hinweise wahrnehmen, mehrere Erklärungen abwägen und Gefährliches zuerst ausschliessen", "Deine Einschätzung begründen und dein Denken im Team laut machen", "Situationen nachbesprechen und daraus lernen"], no: ["Allein entscheiden, wenn du dir unsicher bist: Hole eine zweite Meinung", "An der ersten Erklärung festhalten, obwohl neue Hinweise nicht passen", "Das Bauchgefühl übergehen, nur weil die Werte noch normal sind"] } },
+    quiz: {
+      HF: [
+        ["Welche Phase folgt im Modell von Tanner nach dem Interpretieren?", ["Reflektieren", "Handeln", "Wahrnehmen"], 1, "Auf das Deuten der Hinweise folgt die Entscheidung für Massnahmen, danach die Reflexion."],
+        ["Du bleibst bei der ersten Erklärung, obwohl neue Werte nicht dazu passen. Wie heisst dieser Denkfehler?", ["Anchoring", "Triage", "Delegation"], 0, "Beim Anchoring hältst du an der ersten Annahme fest, statt sie anzupassen."],
+        ["Du hast zwei mögliche Erklärungen: eine harmlose und eine gefährliche. Wie gehst du vor?", ["Die wahrscheinlichere zuerst, die andere ignorieren", "Die gefährliche zuerst gezielt ausschliessen", "Abwarten, bis sich ein Muster zeigt"], 1, "Worst first: Gefährliches wird früh abgeklärt, auch wenn es seltener ist."],
+        ["Was ist ein wirksames Mittel gegen Denkfehler?", ["Schneller entscheiden", "Laut denken und fragen: Was könnte es sonst sein?", "Nur auf die Werte schauen"], 1, "Wer sein Denken ausspricht, entdeckt Lücken und kann sie mit dem Team korrigieren."],
+        ["Du hast ein ungutes Gefühl, die Werte sind aber noch normal. Was tust du?", ["Nichts, die Werte sind normal", "Genauer hinschauen, nachmessen und die Berufsbildnerin oder den Berufsbildner informieren", "Es dokumentieren und erst am nächsten Tag ansprechen"], 1, "Das Bauchgefühl ist ein Warnsignal. Es verdient eine gezielte Überprüfung und das Gespräch im Team."]
+      ]
+    }
   }
 };
 
@@ -3747,6 +3854,27 @@ Object.assign(FIG, {
   }
 });
 
+Object.assign(FIG, {
+  assessmentfig: () => {
+    const col = (x, w, h, sub, items, tint) => `<rect x="${x}" y="24" width="${w}" height="196" rx="14" fill="${SF}" stroke="${LN}" stroke-width="2"/>${T(x + w / 2, 54, h, { s: 16, w: 800, f: FD, c: NV })}${T(x + w / 2, 74, sub, { s: 12, c: "#5b6878" })}${items.map((t, i) => `<circle cx="${x + 22}" cy="${104 + i * 28}" r="4.5" fill="${tint}"/>${T(x + 36, 109 + i * 28, t, { a: "start", s: 13 })}`).join("")}`;
+    return `<svg viewBox="0 0 720 300" role="img" aria-label="Clinical Assessment: Anamnese, Untersuchung und Einordnung"><rect width="720" height="300" fill="#fff"/>
+      ${col(16, 214, "Anamnese", "subjektive Daten", ["Beschwerden erfragen", "Beginn und Verlauf", "Vorerkrankungen", "Medikamente, Allergien"], YE)}
+      ${col(253, 214, "Untersuchung", "objektive Daten", ["Inspektion: ansehen", "Palpation: tasten", "Perkussion: klopfen", "Auskultation: hören"], GR)}
+      ${col(490, 214, "Einordnung", "Verlauf und Dringlichkeit", ["Werte mit Verlauf vergleichen", "Score nutzen (z. B. NEWS2)", "Mit Beschwerden verbinden", "Dokumentieren, melden"], NV)}
+      <path d="M232 122h18M469 122h18" stroke="${NV}" stroke-width="3" stroke-linecap="round"/><path d="M244 115l8 7-8 7M481 115l8 7-8 7" fill="none" stroke="${NV}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="16" y="238" width="688" height="44" rx="22" fill="#fdf1ef" stroke="${RD}" stroke-width="2"/>${T(360, 266, "Person instabil? Zuerst ABCDE, dann in Ruhe weiter einschätzen", { s: 14, w: 800, f: FD, c: RD })}
+    </svg>`;
+  },
+  reasoningfig: () => {
+    const nodes = [["1", "Wahrnehmen", "Hinweise erfassen", 360, 54], ["2", "Interpretieren", "Deuten, Hypothesen", 580, 150], ["3", "Handeln", "Massnahmen wählen", 360, 246], ["4", "Reflektieren", "Wirkung prüfen", 140, 150]];
+    return `<svg viewBox="0 0 720 300" role="img" aria-label="Clinical Reasoning in vier Phasen"><rect width="720" height="300" fill="#fff"/>
+      <ellipse cx="360" cy="150" rx="220" ry="96" fill="none" stroke="${LN}" stroke-width="3" stroke-dasharray="4 8"/>
+      ${[-45, 45, 135, 225].map(d => { const t = d * Math.PI / 180, x = 360 + 220 * Math.cos(t), y = 150 + 96 * Math.sin(t), a = Math.atan2(96 * Math.cos(t), -220 * Math.sin(t)) * 180 / Math.PI; return `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})" d="M-8 -8l10 8-10 8" fill="none" stroke="${GR}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("")}
+      ${nodes.map(([n, t, d, x, y]) => `<rect x="${x - 88}" y="${y - 30}" width="176" height="60" rx="16" fill="${SF}" stroke="${NV}" stroke-width="2.5"/>${NUM(x - 66, y, n)}${T(x + 14, y - 3, t, { s: 15, w: 800, f: FD, c: NV })}${T(x + 14, y + 16, d, { s: 12, c: "#5b6878" })}`).join("")}
+      ${T(360, 156, "Clinical Reasoning", { s: 16, w: 800, f: FD, c: NV })}${T(360, 176, "ein Kreis, kein Einmalschritt", { s: 12.5, c: "#5b6878" })}
+    </svg>`;
+  }
+});
 Object.assign(FIG, {
   qvgewichtung: () => {
     const parts = { AGS: [["Praktische Arbeit (IPA)", 30], ["Berufskenntnisse", 20], ["Allgemeinbildung", 20], ["Erfahrungsnote", 30]], FaGe: [["Praktische Arbeit (IPA)", 30], ["Berufskenntnisse", 30], ["Allgemeinbildung", 20], ["Erfahrungsnote", 20]] };
@@ -4716,6 +4844,8 @@ const HERO_SCENE = {
   "konflikte": { src: "/assets/illustrations/pflege/konflikte.webp", w: 1152, h: 864, photo: true, alt: "Zwei Teammitglieder im Gespräch über einen Konflikt, Tablet auf dem Tisch" },
   "kontrakturen": { src: "/assets/illustrations/pflege/kontrakturen.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson bewegt das Handgelenk eines Patienten sanft durch" },
   "lagerung": { src: "/assets/illustrations/pflege/lagerung.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson stellt Medikamente in einen Kühlschrank mit Thermometer" },
+  "clinical-assessment": { src: "/assets/illustrations/pflege/clinical-assessment.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson sitzt auf Augenhöhe neben einer Patientin an der Bettkante und hört zu, Blutdruckgerät und Pulsoximeter auf dem Nachttisch" },
+  "clinical-reasoning": { src: "/assets/illustrations/pflege/clinical-reasoning.webp", w: 1152, h: 864, photo: true, alt: "Zwei Pflegefachpersonen betrachten gemeinsam ein Tablet, darüber vier Symbole: Lupe, Fragezeichen, Glühbirne und Häkchen" },
   "lernen": { src: "/assets/illustrations/pflege/lernen.webp", w: 1152, h: 864, photo: true, alt: "Lernende und Pflegefachperson lernen gemeinsam mit Tablet und Karteikarten" },
   "mobilisation": { src: "/assets/illustrations/pflege/mobilisation.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson hilft einem Patienten beim Aufstehen an der Bettkante, Rollstuhl bereit" },
   "notfall-erkennen": { src: "/assets/illustrations/pflege/notfall-erkennen.webp", w: 1152, h: 864, photo: true, alt: "Pflegefachperson drückt den Notfallknopf bei einer Person mit Brustschmerzen" },
@@ -5008,7 +5138,7 @@ const PATHS = {
   ],
   HF: [
     { id: "start", t: "Gut starten", d: "Lernen in der Praxis, Rollen im Team, Hygiene und Datenschutz.", s: ["lernen", "lernbegleitung", "rollen", "haendehygiene", "psa", "isolation", "dokumentation", "datenschutz"] },
-    { id: "prozess", t: "Pflegeprozess und Einschätzung", d: "Pflege planen und Situationen systematisch einschätzen.", s: ["pflegeprozess", "schmerz", "ausscheidung"] },
+    { id: "prozess", t: "Pflegeprozess und Einschätzung", d: "Pflege planen und Situationen systematisch einschätzen.", s: ["pflegeprozess", "clinical-assessment", "clinical-reasoning", "schmerz", "ausscheidung"] },
     { id: "grundpflege", t: "Grundpflege planen", d: "Körperpflege, Ernährung, Positionieren und Mobilisation einschätzen und planen.", s: ["koerperpflege", "ernaehrung", "positionierung", "mobilisation"] },
     { id: "prophylaxen", t: "Prophylaxen steuern", d: "Risiken einschätzen und Massnahmen gezielt planen.", s: ["dekubitus", "sturz", "thrombose", "aspiration", "kontrakturen"] },
     { id: "medi", t: "Medikamente", d: "Richten, kontrollieren, lagern und subkutan injizieren.", s: ["6r", "lagerung", "sc-injektion"] },
