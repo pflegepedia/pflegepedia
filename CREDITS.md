@@ -1,7 +1,7 @@
 # Credits
 
 ## Illustrationen
-Alle Illustrationen (Startseite und Nuggets) sind eigene Werke von Pflegepedia, als SVG im Code gezeichnet (`IL` und `ILLU` in `index.html`, Startseite zusätzlich `icons/illu-begleitung.svg`).
+Die Illustrationen sind teils als SVG im Code gezeichnet (`IL` und `ILLU` in `index.html`, Startseite zusätzlich `icons/illu-begleitung.svg`), teils mit KI (Gemini) erzeugt (`assets/illustrations/pflege/*.webp`) und teils von unDraw abgeleitet (siehe unten). KI-Bilder gelten nicht ohne Weiteres als urheberrechtlich geschützte Werke.
 
 ## Icons in den Illustrationen und Themenkacheln
 Health Icons, https://healthicons.org, Lizenz CC0 1.0 (gemeinfrei). Eingebunden aus dem Paket `@iconify-json/healthicons` (Iconify, MIT).
@@ -13,7 +13,7 @@ Open Peeps von Pablo Stanley, https://www.openpeeps.com, Lizenz CC0 1.0 (gemeinf
 qrcode-generator von Kazuhiko Arase, MIT-Lizenz. «QR Code» ist eine eingetragene Marke der DENSO WAVE INCORPORATED.
 
 ## Vorlesen
-Genutzt wird die Sprachausgabe des jeweiligen Geräts (Web Speech API). Es werden keine Texte an Pflegepedia übertragen.
+Genutzt werden vorbereitete Audiodateien (Piper, Stimme Thorsten) oder die Sprachausgabe des Geräts (Web Speech API). Es werden keine Texte an Pflegepedia übertragen; je nach Gerät kann die Stimme online arbeiten.
 
 ## Schriften
 - Newsreader, Production Type, SIL Open Font License 1.1 (über Fontsource)
