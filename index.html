@@ -317,7 +317,7 @@ section.block { padding: 56px 0 8px; }
 .role { border-radius: 12px; padding: 14px 16px; border-top: 4px solid; }
 .role b { display: block; font-size: 16px; font-family: var(--display); }
 .role.AGS { background: var(--ags-bg); border-color: var(--ags); } .role.AGS b { color: var(--ags); }
-.role.FaGe { background: var(--fage-bg); border-color: var(--fage); } .role.FaGe b { color: var(--fage); }
+.role.FaGe { background: var(--fage-bg); border-color: var(--fage); } .role.FaGe b { color: #155fa3; }
 .role.HF { background: var(--hf-bg); border-color: var(--hf); } .role.HF b { color: var(--hf); }
 .comp .ch { margin: 10px 0 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .comp ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 5px; font-size: 15.5px; }
@@ -421,7 +421,7 @@ section.block { padding: 56px 0 8px; }
 .srclist a.ext { font-size: 13px; color: var(--brand); white-space: nowrap; }
 .srclist a.ext::after { content: " ↗"; }
 .srclist .usedin { display: block; font-size: 13px; color: var(--muted); }
-.srclist .usedin a { color: var(--muted); }
+.srclist .usedin a { color: var(--muted); display: inline-block; padding: 4px 0; }
 .srcrank li { margin: 8px 0; }
 @media (max-width: 640px) {
   .nhero .wrap { gap: 14px; padding-top: 16px; padding-bottom: 20px; }
@@ -6662,9 +6662,9 @@ function applyGlossar(root) {
 }
 function bindGlossar() {
   let tip = document.getElementById("gltip");
-  if (!tip) { tip = document.createElement("div"); tip.id = "gltip"; tip.setAttribute("role", "tooltip"); document.body.appendChild(tip); }
-  const show = el => { tip.innerHTML = `<b>${esc(el.dataset.k)}</b>${esc(GLOSSAR[el.dataset.k])}`; tip.classList.add("on"); const r = el.getBoundingClientRect(), w = Math.min(320, innerWidth - 24); tip.style.width = w + "px"; let x = r.left + r.width / 2 - w / 2; x = Math.max(12, Math.min(x, innerWidth - w - 12)); tip.style.left = x + "px"; const below = r.bottom + 10 + tip.offsetHeight < innerHeight; tip.style.top = (below ? r.bottom + 10 : r.top - tip.offsetHeight - 10) + "px"; el.setAttribute("aria-describedby", "gltip"); };
-  const hide = () => tip.classList.remove("on");
+  if (!tip) { tip = document.createElement("div"); tip.id = "gltip"; document.body.appendChild(tip); }
+  const show = el => { tip.innerHTML = `<b>${esc(el.dataset.k)}</b>${esc(GLOSSAR[el.dataset.k])}`; tip.classList.add("on"); const r = el.getBoundingClientRect(), w = Math.min(320, innerWidth - 24); tip.style.width = w + "px"; let x = r.left + r.width / 2 - w / 2; x = Math.max(12, Math.min(x, innerWidth - w - 12)); tip.style.left = x + "px"; const below = r.bottom + 10 + tip.offsetHeight < innerHeight; tip.style.top = (below ? r.bottom + 10 : r.top - tip.offsetHeight - 10) + "px"; tip.setAttribute("role", "tooltip"); el.setAttribute("aria-describedby", "gltip"); };
+  const hide = () => { tip.classList.remove("on"); tip.removeAttribute("role"); };
   document.querySelectorAll(".gl").forEach(el => {
     el.addEventListener("mouseenter", () => show(el)); el.addEventListener("mouseleave", hide);
     el.addEventListener("focus", () => show(el)); el.addEventListener("blur", hide);
@@ -7262,7 +7262,7 @@ function quellenPage() {
   return `<h1>Quellen und Qualität</h1>
     <p>Pflegewissen muss stimmen. Darum stützt sich jedes Nugget auf überprüfbare Quellen. Du findest sie bei jedem Nugget im Abschnitt «Quellen» und gesammelt auf dieser Seite.</p>
     <h2>Wie die Inhalte entstehen</h2>
-    <p>Die Inhalte werden mit Unterstützung von künstlicher Intelligenz (KI) erstellt. Eine diplomierte Pflegefachperson HF mit Erfahrung in der Berufsbildung prüft sie fachlich, gleicht sie mit den Quellen ab und überarbeitet sie laufend. Die KI ist ein Werkzeug. Die fachliche Verantwortung für die Inhalte liegt bei Pflegepedia.</p>
+    <p>Die Inhalte werden mit Unterstützung von künstlicher Intelligenz (KI) erstellt. Eine diplomierte Pflegefachperson HF mit Erfahrung in der Berufsbildung prüft sie fachlich und gleicht sie mit den Quellen ab. Die Quellen stehen bei jedem Nugget. Die KI ist ein Werkzeug. Die fachliche Verantwortung für die Inhalte liegt bei Pflegepedia.</p>
     <h2>Welche Quellen wir nutzen</h2>
     <ol class="srcrank">
       <li><b>Gesetze und Bildungserlasse:</b> Bildungsverordnungen und Bildungspläne von SBFI und OdASanté, Rahmenlehrplan Pflege HF, Bundesrecht. Sie bestimmen vor allem, was zu welcher Stufe gehört.</li>
@@ -7273,7 +7273,7 @@ function quellenPage() {
     <p>Blogs, Foren und Werbung verwenden wir nicht als Quelle.</p>
     <h2>Grenzen</h2>
     <p>Die Nuggets sind Lernhilfen. Sie ersetzen weder den Unterricht noch die Anleitung im Betrieb, Kurse wie BLS-AED oder die ärztliche Verordnung. Wenn sich ein Nugget und der Standard deines Betriebs unterscheiden, gilt der Standard deines Betriebs. Kläre die Frage dann mit deiner Berufsbildnerin oder deinem Berufsbildner.</p>
-    <p>Leitlinien ändern sich. Wir überarbeiten die Inhalte regelmässig. Stand der Inhalte: ${SRC_STAND}. Hast du eine neuere Quelle oder einen Fehler gefunden? <a href="mailto:info@pflegepedia.ch?subject=Quelle">Schreib uns!</a></p>
+    <p>Leitlinien ändern sich. Bei neuen Vorgaben passen wir Inhalte an. Stand der Inhalte: ${SRC_STAND}. Hast du eine neuere Quelle oder einen Fehler gefunden? <a href="mailto:info@pflegepedia.ch?subject=Quelle">Schreib uns!</a></p>
     <h2>Alle Quellen</h2>
     ${groups.filter(([, l]) => l.length).map(([t, l]) => `<h3>${t}</h3><ul class="srclist all">${l.map(it => srcLi(it).replace("</li>", ` <span class="usedin">${all.get(it).map(n => `<a href="#${n.id}">${esc(n.title)}</a>`).join(", ")}</span></li>`)).join("")}</ul>`).join("")}`;
 }
@@ -7287,23 +7287,28 @@ const PAGES = {
     <h2>Kontakt</h2><p>E-Mail: info@pflegepedia.ch</p>
     <h2>Haftung</h2><p>Die Inhalte wurden mit Sorgfalt erstellt und stützen sich auf Bildungsverordnungen, Leitlinien und Fachliteratur. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen. Die Nuggets dienen dem Lernen und ersetzen weder die Richtlinien und Kompetenzregelungen deines Betriebs noch ärztliche Verordnungen oder die Anleitung durch Fachpersonen.</p>
     <h2>Externe Links</h2><p>Für die Inhalte verlinkter Seiten sind ausschliesslich deren Betreiber verantwortlich.</p>
-    <h2>Urheberrecht</h2><p>Texte, Illustrationen und Schemazeichnungen auf Pflegepedia sind eigene Werke. Eine Nutzung für den eigenen Unterricht ist mit Quellenangabe willkommen. Für jede andere Verwendung bitte vorher anfragen.</p>`,
+    <h2>Nutzungshinweise</h2><p>Pflegepedia ist kostenlos und dient dem Lernen. Die Inhalte werden mit Unterstützung von künstlicher Intelligenz erstellt und fachlich geprüft. Sie sind kein Ersatz für Unterricht, Kurse wie BLS-AED, die Vorgaben deines Betriebs oder ärztliche Anordnungen. Wenn sich ein Nugget und der Standard deines Betriebs unterscheiden, gilt der Standard deines Betriebs. Bitte gib keine Patientendaten in Nachrichten an Pflegepedia an.</p>
+    <h2>Urheberrecht</h2><p>Texte und Grafiken von Pflegepedia wurden von Pflegepedia erstellt, teilweise mit Unterstützung von KI. Icons und Figuren von Dritten sind in den Credits genannt. Eine Nutzung für den eigenen Unterricht ist mit Quellenangabe willkommen. Für jede andere Verwendung bitte vorher anfragen.</p>`,
   datenschutzerklaerung: () => `<h1>Datenschutzerklärung</h1>
-    <p>Pflegepedia sammelt keine Personendaten. Es gibt keine Anmeldung, keine Formulare, keine Cookies, keine Werbung und kein Tracking.</p>
+    <p>Pflegepedia ist kostenlos und braucht keine Anmeldung. Es gibt keine Formulare, keine Werbung und kein Tracking, und wir setzen keine Cookies zur Analyse oder Werbung. Wir bearbeiten nur die Daten, die unten beschrieben sind.</p>
     <h2>Verantwortlich</h2><p>Pflegepedia, E-Mail: info@pflegepedia.ch</p>
-    <h2>Speicherung auf deinem Gerät</h2><p>Damit du nicht jedes Mal neu wählen musst, speichert dein Browser lokal auf deinem Gerät zwei Dinge: deine gewählte Stufe und welche Nuggets du abgeschlossen hast. Diese Daten werden nicht an Pflegepedia oder Dritte übermittelt. Du kannst sie jederzeit löschen.</p>
+    <h2>Speicherung auf deinem Gerät</h2><p>Damit du nicht jedes Mal neu wählen musst, speichert dein Browser lokal auf deinem Gerät: deine gewählte Stufe, welche Nuggets du abgeschlossen hast, deine Antworten bei Vertiefungen sowie Stimme und Tempo beim Vorlesen. Diese Angaben sind für die Funktionen der Seite nötig, bleiben auf deinem Gerät und werden nicht an Pflegepedia oder Dritte übermittelt. Du kannst sie jederzeit löschen.</p>
     <p><button class="reset" id="reset">Meinen Lernstand auf diesem Gerät löschen</button> <span id="resetmsg" class="note"></span></p>
-    <h2>Hosting</h2><p>Die Website wird über GitHub Pages bereitgestellt (GitHub Inc., USA). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse, zum Beispiel zur Sicherheit und Stabilität des Dienstes. Pflegepedia hat darauf keinen Zugriff. Weitere Informationen findest du in der Datenschutzerklärung von GitHub.</p>
+    <h2>Cookies</h2><p>Die öffentliche Seite setzt keine Cookies. Nur im Bereich für Institutionen wird nach der Eingabe eines gültigen Codes ein technisch notwendiges Sitzungs-Cookie gesetzt (HttpOnly, rund 8 Stunden). Es enthält keine Angaben zu dir und wird beim Abmelden gelöscht. Weil alles nur technisch nötig ist, fragen wir nicht nach einer Einwilligung. Du kannst Cookies in deinem Browser jederzeit blockieren oder löschen.</p>
+    <h2>Bereich für Institutionen</h2><p>Dieser Bereich läuft über einen Dienst von Cloudflare (Cloudflare, Inc., USA). Bei der Codeeingabe wird deine IP-Adresse nur in verschlüsselter Form (Hash) für 15 Minuten gespeichert, um wiederholte Fehlversuche zu begrenzen. Der eingegebene Code wird mit einer Institution abgeglichen, nicht mit einer Person.</p>
+    <h2>Hosting</h2><p>Die Website wird über GitHub Pages bereitgestellt (GitHub Inc., USA, ein Unternehmen von Microsoft). Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse, zum Beispiel zur Sicherheit und Stabilität des Dienstes. Pflegepedia hat darauf keinen Zugriff. Diese Daten können in die USA gelangen. Weitere Informationen findest du in der Datenschutzerklärung von GitHub.</p>
     <h2>Schriften</h2><p>Die Schriften sind direkt auf dieser Website gespeichert. Es wird keine Verbindung zu externen Schriftanbietern hergestellt.</p>
-    <h2>Deine Rechte</h2><p>Du hast nach dem Schweizer Datenschutzgesetz das Recht auf Auskunft. Da Pflegepedia keine Personendaten speichert, sind in der Regel keine Daten über dich vorhanden. Bei Fragen schreib an info@pflegepedia.ch.</p>
-    <p class="note">Stand: November 2026</p>`
+    <h2>Vorlesen</h2><p>Die Vorlesefunktion nutzt vorbereitete Audiodateien dieser Website oder die Sprachausgabe deines Geräts. Je nach Gerät und Stimme kann die Sprachausgabe online arbeiten. Dann gelten die Regeln des Geräteherstellers.</p>
+    <h2>E-Mail</h2><p>Wenn du uns schreibst, zum Beispiel über «Fehler melden», erhalten wir deine E-Mail-Adresse und deine Nachricht. Wir verwenden sie nur, um dir zu antworten und Fehler zu beheben. Bitte sende keine Patientendaten.</p>
+    <h2>Deine Rechte</h2><p>Du hast nach dem Schweizer Datenschutzgesetz das Recht auf Auskunft, Berichtigung und Löschung. Pflegepedia führt keine Nutzerkonten und speichert ausser den oben genannten Angaben keine Daten über dich. Bei Fragen schreib an info@pflegepedia.ch.</p>
+    <p class="note">Stand: Januar 2027</p>`
 };
 function renderPage(k) {
   $("#app").innerHTML = `<article class="page${k === "lernpfade" || k === "berufsbildner" ? " wide" : ""}"><a class="back" href="#">← Startseite</a>${PAGES[k]()}</article>`;
   document.querySelectorAll(".lp-tabs button").forEach(b => b.addEventListener("click", () => { LP_LEVEL = b.dataset.l; renderPage("lernpfade"); fixLinks(); }));
   if (k === "lernpfade" && LP_FOCUS) { const f = LP_FOCUS; LP_FOCUS = null; setTimeout(() => { const el = document.getElementById(f); if (el) { el.scrollIntoView({ block: "start" }); el.classList.add("flash"); } }, 60); }
   const r = $("#reset");
-  if (r) r.addEventListener("click", () => { done = {}; try { localStorage.removeItem("pp-done"); localStorage.removeItem("pp-level"); } catch (e) {} state.level = "Alle"; syncLevels(); $("#resetmsg").textContent = "Gelöscht."; });
+  if (r) r.addEventListener("click", () => { done = {}; try { ["pp-done", "pp-level", "pp-deep", "pp-tts-rate", "pp-tts-voice"].forEach(k => localStorage.removeItem(k)); } catch (e) {} state.level = "Alle"; syncLevels(); $("#resetmsg").textContent = "Gelöscht."; });
 }
 
 /* Interne Lernnuggets: Der Inhalt liegt nicht in dieser Datei, sondern auf einem Server und kommt erst nach gültigem Institutionscode */
